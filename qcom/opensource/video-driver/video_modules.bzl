@@ -1,3 +1,4 @@
+load(":repo_paths.bzl", "modules_label")
 load(":video_driver_build.bzl", "video_module_entry")
 
 video_driver_modules = video_module_entry([":video_driver_headers"])
@@ -71,9 +72,9 @@ module_entry(
         ],
     },
     deps = [
-            "//vendor/qcom/opensource/mm-drivers:mm_drivers_headers",
-            "//vendor/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/qcom/opensource/mmrm-driver:%b_mmrm_driver",
+            modules_label("qcom/opensource/mm-drivers:mm_drivers_headers"),
+            modules_label("qcom/opensource/synx-kernel:synx_headers"),
+            modules_label("qcom/opensource/mmrm-driver:%b_mmrm_driver"),
         ],
 )
 
@@ -145,6 +146,6 @@ module_entry(
         ],
     },
     deps = [
-        "//vendor/qcom/opensource/mmrm-driver:%b_mmrm_driver",
+            modules_label("qcom/opensource/mmrm-driver:%b_mmrm_driver"),
     ],
 )
