@@ -60,23 +60,16 @@ def define_target_variant_modules(target, variant, registry, modules, config_opt
     kernel_build = "{}_{}".format(target, variant)
 
     deps = []
-    all_module_deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
-            soc_label("all_headers"),
-            soc_label("{}/drivers/firmware/qcom/qcom-scm".format(kernel_build)),
-            soc_label("{}/drivers/clk/qcom/clk-qcom".format(kernel_build)),
-            soc_label("{}/drivers/soc/qcom/mdt_loader".format(kernel_build)),
-            soc_label("{}/drivers/soc/qcom/llcc-qcom".format(kernel_build)),
-            soc_label("{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build)),
-        ],
-        "//build/kernel/kleaf:socrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
-    kernel_build_label = select({
-        "//build/kernel/kleaf:socrepo_true": soc_label("{}_base_kernel".format(kernel_build)),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build),
-    })
+
+    all_module_deps = [
+        soc_label("all_headers"),
+        soc_label("{}/drivers/firmware/qcom/qcom-scm".format(kernel_build)),
+        soc_label("{}/drivers/clk/qcom/clk-qcom".format(kernel_build)),
+        soc_label("{}/drivers/soc/qcom/mdt_loader".format(kernel_build)),
+        soc_label("{}/drivers/soc/qcom/llcc-qcom".format(kernel_build)),
+        soc_label("{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build)),
+    ],
+    kernel_build_label = soc_label("{}_base_kernel".format(kernel_build))
 
     modules = [registry.get(module_name) for module_name in modules]
     options = _get_kernel_build_options(modules, config_options)
@@ -125,23 +118,16 @@ def define_lunch_target_variant_modules(target, variant, registry, modules, lunc
     kernel_build = "{}_{}".format(target, variant)
 
     deps = []
-    all_module_deps = select({
-        "//build/kernel/kleaf:socrepo_true": [
-            soc_label("all_headers"),
-            soc_label("{}/drivers/firmware/qcom/qcom-scm".format(kernel_build)),
-            soc_label("{}/drivers/clk/qcom/clk-qcom".format(kernel_build)),
-            soc_label("{}/drivers/soc/qcom/mdt_loader".format(kernel_build)),
-            soc_label("{}/drivers/soc/qcom/llcc-qcom".format(kernel_build)),
-            soc_label("{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build)),
-        ],
-        "//build/kernel/kleaf:socrepo_false": [
-            "//msm-kernel:all_headers",
-        ],
-    })
-    kernel_build_label = select({
-        "//build/kernel/kleaf:socrepo_true": soc_label("{}_base_kernel".format(kernel_build)),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build),
-    })
+    all_module_deps = [
+        soc_label("all_headers"),
+        soc_label("{}/drivers/firmware/qcom/qcom-scm".format(kernel_build)),
+        soc_label("{}/drivers/clk/qcom/clk-qcom".format(kernel_build)),
+        soc_label("{}/drivers/soc/qcom/mdt_loader".format(kernel_build)),
+        soc_label("{}/drivers/soc/qcom/llcc-qcom".format(kernel_build)),
+        soc_label("{}/drivers/soc/qcom/mem_buf/mem_buf_dev".format(kernel_build)),
+    ],
+
+    kernel_build_label = soc_label("{}_base_kernel".format(kernel_build))
 
     if lunch_target != None:
         kernel_build = "{}_{}_{}".format(target, variant, lunch_target)
