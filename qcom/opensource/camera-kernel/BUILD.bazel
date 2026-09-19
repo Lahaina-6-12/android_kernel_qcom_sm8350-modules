@@ -185,3 +185,9 @@ config_setting(
     name = "sun",
     flag_values = {":project_name": "sun"},
 )
+
+filegroup(
+    name = "dt_binding_headers",
+    srcs = glob(["dt-bindings/**/*.h"], allow_empty = False),
+    visibility = ["//visibility:public"],
+)
